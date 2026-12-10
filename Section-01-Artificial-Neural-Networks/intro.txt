@@ -1,0 +1,86 @@
+Deep Learning
+-> Deep learning is a branch of machine learning that uses multi-layered artificial neural
+networks to learn complex patterns directly from large amounts of data. Unlike traditional
+machine learning—where engineers manually define which features a model should look
+at—deep learning models automatically discover useful features layer by layer.
+
+How Deep Learning Works
+-> A deep neural network organizes artificial neurons into stacked layers:
+-> Input layer: Receives raw data, such as pixel brightness values from an image, audio waveforms,
+or tokenized text.
+-> Hidden layers: Extract progressively higher-level representations. Early layers capture simple
+patterns (like edges or basic sounds), while deeper layers combine them into abstract
+concepts (like shapes, facial features, or word meanings).
+-> Weights and biases: Each connection has a weight (importance) and each neuron has a bias
+(activation threshold) that shape how signals pass forward.
+-> Activation functions: Non-linear functions (such as ReLU or softmax) allow the network to model
+complex, non-linear relationships rather than simple straight lines.
+-> Training via backpropagation and gradient descent: The network makes a prediction,
+measures error using a loss function, sends that error backward through the layers
+(backpropagation), and nudges weights to reduce future error (gradient descent).
+
+
+
+Concrete Example: Recognizing Handwritten Digits
+-> Suppose you train a deep neural network to read handwritten numbers (0 through 9) from small
+grayscale images:
+-> Input: A 28 x 28 pixel image becomes 784 numerical brightness values fed into the input layer.
+-> First hidden layer (Edges): Neurons detect basic strokes—horizontal bars, vertical lines, or
+gentle curves.
+-> Deeper hidden layers (Parts and shapes): Subsequent layers combine strokes into loops,
+intersections, and arcs (for example, a top loop plus a slanted stem).
+-> Output layer (Prediction): Ten output neurons assign probabilities to digits 0–9. If the image
+is a 9, the network might output 0.94 for 9, 0.03 for 4, and tiny values for the rest.
+-> Learning from a mistake: If the model mislabels a 9 as a 4, the loss function flags the error,
+backpropagation traces responsibility back to specific weights, and the optimizer updates them
+over thousands of labeled examples until accuracy climbs.
+
+
+Traditional Machine Learning vs. Deep Learning
+Aspect              Traditional Machine                         LearningDeep Learning
+Feature             engineering                                 Mostly manual domain designAutomatic across multiple layers
+Data volume         Often works well on smaller datasets        Typically needs large datasets for best results
+Compute needsLower; often runs well on CPUs                     Higher benefits heavily from GPUs or specialized accelerators
+Best fit            Tabular data, structured business metrics   Images, speech, video, raw text, multimodal tasks
+
+
+
+Common Architectures and Applications
+-> Convolutional Neural Networks (CNNs): Built for spatial grids like images and video; widely
+used in medical imaging, visual inspection, and object detection.
+-> Transformers: Use self-attention to weigh relationships across sequences; power modern
+large language models, translation, coding assistants, and multimodal systems.
+-> Recurrent and sequence models: Process ordered time-series or sequential signals such as sensor
+streams and speech.
+
+
+
+Artificial Neural Networks:
+-> In this part you will learn
+i. The intuition of ANNs
+ii. How to build ANNs in both AWS and Python
+iii. How to predict the outcome of a single observation
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
