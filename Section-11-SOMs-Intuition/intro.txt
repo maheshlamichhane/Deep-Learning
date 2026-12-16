@@ -1,0 +1,212 @@
+Self Organizing Maps
+-> In this part you will learn:
+i. The Intuition of SOMs
+ii. How to build a SOM
+iii. How to train a SOM
+iv. How to return the specific features(like frauds) detected by the SOM
+v. How to make a Hybrid Deep Learning Model
+
+
+-------------------------------------------------------------------------------------------
+The Intuition of SOMs
+-> What we will learn in this section
+i. How do self-organizing maps work
+ii. K-Means Clustering
+iii. How do Self-Organizing Maps Learn? (part1)
+iv. How do Self-Organizing Maps Learn? (part2)
+v. Live SOM example
+vi. Reading an Advanced SOM
+
+
+
+Artificial Neural Networks -> Used for Regression & Classification
+Convolutional Neural Networks -> Used for computer vision
+Recurrent Neural Networks -> Used for Time Series Analysis
+Self-Organizing Maps -> Used for Feature Detection
+Deep Boltzmann Machines -> Used for Recommendation Systems
+AutoEncoders -> Used for Recommendation Systemtransf
+
+
+Self-Organizing Maps (SOM) – Explained Simply
+A Self-Organizing Map (SOM) is an unsupervised Machine Learning algorithm used to group similar
+data points together and discover hidden patterns in data.
+
+It is also called a Kohonen Map, named after its inventor Teuvo Kohonen.
+
+Let's understand it with a simple example.
+1. Imagine you own a shopping store
+Suppose you have customer data containing two features:
+- Annual income
+- Amount spent in your store
+Your data looks like this:
+Customer	Annual income	Amount spent
+A	20,000	2,000
+B	22,000	2,500
+C	80,000	20,000
+D	85,000	22,000
+E	50,000	8,000
+You don't know which customers belong to which groups.
+
+You want Machine Learning to automatically discover customer groups.
+
+This is where SOM comes in.
+2. How does SOM work?
+SOM creates a grid of neurons (nodes).
+
+For example, imagine a 3 × 3 grid:
+SOM neuron grid
+N1 N2 N3
+N4 N5 N6
+N7 N8 N9
+Each neuron contains weights representing a point in the data space.
+Each neuron has its own weights.
+
+Since our customer data has two features:
+- Income
+- Spending
+Each neuron also has two weights:
+Neuron 1 = [Income weight, Spending weight]Neuron 2 = [Income weight, Spending weight]Neuron 3 =
+[Income weight, Spending weight]
+Initially, these weights are randomly assigned.
+3. SOM learning process (most important)
+SOM learns through the following steps.
+
+Step 1: Select one customer randomly
+
+Suppose we select customer A:
+Customer A = [20000, 2000]
+Step 2: Calculate the distance
+
+SOM compares this customer's values with every neuron's weights.
+
+It calculates the distance between the customer and each neuron.
+
+Usually, Euclidean distance is used.
+\[
+d = \sqrt{(x_1-w_1)^2+(x_2-w_2)^2}
+\]
+Here:
+- \(x\) = Customer's values
+- \(w\) = Neuron's weights
+Step 3: Find the Best Matching Unit (BMU)
+
+The neuron having the smallest distance is selected.
+
+It is called the Best Matching Unit (BMU) or winning neuron.
+
+For example:
+Neuron	Distance
+N1	500
+N2	200
+N3	900
+N4	100
+N5	700
+N4 wins because it has the smallest distance.
+
+Step 4: Update the winning neuron and its neighbours
+
+This is the interesting part!
+
+SOM doesn't update only the winning neuron. It also updates its neighbouring neurons.
+
+It moves their weights closer to the customer's values.
+
+For example:
+Before updating
+Far  Near   Far
+Near Winner Near
+Far  Near   Far
+
+The winning neuron and nearby neurons are selected for updating.After updating
+Far Closer Far
+Closer Updated Closer
+Far Closer Far
+The winner moves most towards the customer, while neighbours move by smaller amounts.
+The weight update formula is:
+\[
+W_{new}=W_{old}+\alpha(X-W_{old})
+\]
+Where:
+- \(W_{old}\) = Old neuron weight
+- \(X\) = Customer's input
+- \(\alpha\) = Learning rate
+The winning neuron moves closer to the customer.
+
+Step 5: Repeat the process
+
+SOM repeats these steps for thousands of iterations using different customers.
+
+Gradually:
+- Similar customers activate nearby neurons.
+- Similar data points become neighbours.
+- Different types of customers get mapped to different regions.
+4. What is the final result?
+After training, SOM might organize customers like this:
+Customer grouping using SOM
+Low spend
+
+A, B
+Low spend
+
+A, B
+Medium
+
+E
+Low spend
+
+A, B
+Medium
+
+E
+High spend
+
+C, D
+Medium
+
+E
+High spend
+
+C, D
+High spend
+
+C, D
+Illustrative result, not an actual trained SOM output.
+Now the business can identify:
+- Low-spending customers.
+- Medium-spending customers.
+- High-spending customers.
+Notice that we never provided customer group labels to the algorithm. SOM discovered the patterns
+itself.
+5. SOM vs K-Means
+Since you've already studied K-Means, this comparison is important.
+K-Means	SOM
+Groups data into clusters	Maps data onto a neuron grid
+Uses cluster centroids	Uses neuron weights
+Assigns data to nearest centroid	Assigns data to BMU
+No neighbourhood learning	Updates winner and neighbours
+Doesn't preserve a grid topology	Preserves neighbourhood relationships
+6. Remember these five important terms
+1. Neuron: A node in the SOM grid containing weights.
+2. BMU: The neuron closest to the input data.
+3. Learning rate: Controls how much neuron weights change.
+4. Neighbourhood: Nearby neurons that also get updated.
+5. Unsupervised learning: SOM discovers patterns without predefined labels.
+The easiest way to remember SOM:
+
+Imagine students standing in a classroom. Students with similar interests gradually move closer
+to each other. Students with different interests end up in different areas.
+
+SOM does something similar with data points: it organizes similar data close together on a
+two-dimensional grid.
+
+
+
+
+
+
+
+
+
+
+
+
