@@ -1,0 +1,293 @@
+Boltzmann Machines
+-> In this part you will learn:
+i. The Intuition of Boltzmann Machines
+ii. How to build a Boltzmann Machine
+
+-> Boltzmann Machines can be seen from two different points of view:
+i. An Energy-Based Model
+ii. A Probabilistic Graphical Model
+-> In the intuition lectures we will focus more on the energy-based model point
+of view, and then for the practical lectures we will focus more on the probabilistic Graphical Model
+point of view
+
+-> In these last two parts(Part 5 - Boltzmann Machines and Part 6 - AutoEncoders) of this course,
+we will create two types of Recommender Systems:
+i. One that predicts binary ratings "Like" or "Not Like". we will build it in this Part 5 with a
+Boltzmann Machine.
+ii. Another one that predicts rating from 1 to 5. we will build it in Part 6 with an AutoEncoder.
+
+-> We will implement these two Deep Learning models with PyTorch, a highly advanced Deep Learning
+platform more powerful than keras.
+
+
+
+
+Boltzmann Machine (BM)
+A Boltzmann Machine is a type of Artificial Neural Network (ANN) that learns patterns and
+relationships from data.
+
+It is an unsupervised learning algorithm, meaning it can learn from data without predefined labels.
+
+Its main purpose is to learn the probability distribution of data and discover hidden patterns.
+
+Let's understand it step by step.
+1. What is the basic idea?
+Imagine you have 1,000 images of handwritten digits.
+
+You don't tell the neural network which image represents 1, 2, 3, or 4.
+
+Instead, you give it all the images.
+
+The Boltzmann Machine tries to:
+- Identify patterns in the images.
+- Understand relationships between different features.
+- Learn which combinations of features are common.
+- Generate new data that resembles the training data.
+In simple words, it learns how the data normally looks.
+2. How does a Boltzmann Machine work?
+iq.opengenus.org
+
+
+A Boltzmann Machine mainly contains two types of neurons:
+
+1. Visible units
+- These neurons receive the input data.
+- They represent the actual features of the dataset.
+2. Hidden units
+- These neurons learn hidden patterns from the input.
+- They discover relationships between different features.
+For example, imagine we want to teach a Boltzmann Machine about handwritten digits.
+Visible features	Example
+Feature 1	Curved line
+Feature 2	Straight line
+Feature 3	Closed loop
+Feature 4	Vertical line
+The hidden neurons try to discover combinations of these features.
+
+For example:
+- One hidden neuron may learn curved shapes.
+- Another may learn vertical lines.
+- Another may learn closed loops.
+These are simplified examples of what hidden neurons might learn.
+3. How does it learn?
+This is the most important part.
+
+Boltzmann Machines use probability and energy to learn.
+
+Think of energy like this:
+- Low energy = a pattern is more likely.
+- High energy = a pattern is less likely.
+The network tries to learn weights between neurons so that patterns similar to the training data
+have lower energy.
+
+For example:
+
+Imagine you are training a Boltzmann Machine with images of cats.
+
+Initially, it doesn't understand what a cat looks like.
+
+During training:
+1. It receives an image.
+2. Visible neurons represent the image's features.
+3. Hidden neurons activate based on probabilities.
+4. The network adjusts its weights.
+5. It gradually learns patterns that commonly appear in cat images.
+Eventually, it learns the probability patterns associated with cat images.
+
+
+4. What is the difference between ANN and Boltzmann Machine?
+ANN	Boltzmann Machine
+Usually uses deterministic activation during inference	Uses probabilistic activation
+Can be supervised or unsupervised	Traditionally unsupervised
+Learns by minimizing a loss function	Learns by adjusting an energy-based probability distribution
+Information generally flows forward in feedforward networks
+
+
+
+
+Energy-Based Models (EBM) – Explained Simply
+An Energy-Based Model (EBM) is a type of machine learning model that learns patterns by
+assigning an energy score to different possible outcomes.
+
+The main idea is very simple:
+- Low energy = More likely or preferred outcome.
+- High energy = Less likely or less preferred outcome.
+Think of it like this: the model tries to find the most suitable answer by giving lower energy
+to good matches and higher energy to poor matches.
+1. Understand with a simple example
+Imagine you want to build a model that recognizes cats.
+
+You provide three images:
+
+
+Image A
+Low energy
+Good match
+
+Image B
+High energy
+Poor match
+
+Image C
+High energy
+Poor match
+
+
+Suppose the model produces these energy scores:
+Image	Energy
+Cat	2
+Dog	8
+Horse	10
+What does this mean?
+
+The model considers the cat image more compatible with the patterns it has learned because it has
+the lowest energy.
+
+Remember: Energy is not the same as probability. Lower energy generally corresponds to higher
+probability.
+
+2. How do Energy-Based Models work?
+Let's understand the learning process.
+vizuara.substack.com
+
+
+There are four basic steps:
+1. Input data: The model receives training data.
+2. Calculate energy: It calculates an energy score for the input or configuration.
+3. Learn patterns: It adjusts its parameters (weights) to give lower energy to desirable patterns
+and higher energy to undesirable ones.
+4. Prediction: It can prefer outcomes with lower energy.
+For example, when learning cat images, the model learns to assign relatively low energy to images
+that match the learned cat patterns.
+3. What is an Energy Function?
+The energy function is the mathematical function responsible for calculating the energy score.
+
+It is commonly represented as:
+\[
+E(x)
+\]
+
+Where:
+- \(x\) = Input data.
+- \(E(x)\) = Energy score calculated for that input.
+For example:
+\[
+E(\text{Cat}) = 2
+\]
+
+\[
+E(\text{Dog}) = 8
+\]
+
+The model prefers the cat because its energy is lower.
+
+In more advanced models, the energy function also depends on model parameters (weights) and
+sometimes multiple variables.
+4. Relationship between Energy-Based Models and Boltzmann Machines
+This is important because you just learned about Boltzmann Machines.
+
+Boltzmann Machines are a type of Energy-Based Model.
+
+Their learning process uses energy to represent how likely different configurations of neurons are.
+
+The relationship is:
+Energy-Based Models (EBM)
+
+General modeling approach
+
+Boltzmann Machines
+
+Energy-based neural networks
+
+Other EBMs
+
+Other energy-based architectures
+
+
+
+5. Energy-Based Models vs Traditional Neural Networks
+Traditional Neural Network	Energy-Based Model
+Often directly predicts an output	Assigns energy to possible configurations
+Usually uses a loss function	Uses an energy function
+Learns by minimizing prediction error	Learns to shape the energy landscape
+Often produces a direct prediction	Can compare multiple possible outcomes
+6. Where are Energy-Based Models used?
+- Image recognition.
+- Image generation.
+- Recommendation systems.
+- Natural Language Processing.
+- Anomaly detection.
+- Pattern recognition.
+For example, in anomaly detection, normal data can receive lower energy, while unusual data can
+receive higher energy.
+7. The most important concept to remember
+Think of an Energy-Based Model like a student choosing the best answer in an exam.
+- Correct or suitable answer → Low energy.
+- Incorrect or unsuitable answer → High energy.
+The model learns to assign energy scores so that desirable patterns have lower energy than
+undesirable ones.
+
+One final distinction:
+- Energy-Based Model: A general approach that uses energy scores to learn relationships.
+- Boltzmann Machine: A particular neural network that uses this energy-based approach.
+- Restricted Boltzmann Machine (RBM): A simplified Boltzmann Machine with restricted connections.
+If you understand this relationship, you have understood the foundation of Energy-Based Models.
+
+
+
+
+Restricted Boltzmann Machine (RBM) – Explained Simply
+A Restricted Boltzmann Machine (RBM) is a special type of artificial neural network that learns
+hidden patterns and features from data using unsupervised learning.
+
+It is called restricted because it has restrictions on how neurons can connect to each other.
+
+Let's understand it step by step.
+1. What is the basic idea?
+Imagine you have 1,000 images of handwritten digits.
+
+You give these images to an RBM without telling it which image represents 0, 1, 2, or 3.
+
+The RBM tries to:
+- Discover patterns in the images.
+- Learn important features.
+- Understand relationships between features.
+- Reconstruct similar input data.
+In simple words, RBM learns the important characteristics of your dataset without requiring labels.
+2. Architecture of an RBM
+An RBM has two layers:
+medium.com
+
+
+1. Visible Layer
+- Receives input data.
+- Represents the original features.
+- Each neuron represents one input feature.
+2. Hidden Layer
+- Learns hidden patterns from the input.
+- Identifies relationships between different input features.
+- Helps the model understand the underlying structure of data.
+For example, imagine we are training an RBM with handwritten digit images.
+
+Suppose each image has 4 simplified features:
+Visible neuron	Feature
+V1	Curved line
+V2	Straight line
+V3	Closed loop
+V4	Vertical line
+The hidden neurons may learn combinations of these features.
+
+For example:
+- H1 may learn curved patterns.
+- H2 may learn closed-loop patterns.
+- H3 may learn combinations of straight and curved lines.
+These are conceptual examples, not fixed assignments.
+3. Why is it called Restricted?
+This is the most important characteristic of an RBM.
+
+In a traditional Boltzmann Machine, neurons can connect within the same layer and across layers.
+
+But in an RBM:
+- Visible neurons cannot connect to other visible neurons.
+- Hidden neurons cannot connect to other hidden neurons.
+- Visible neurons connect to hidden neurons.
