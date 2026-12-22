@@ -1,0 +1,395 @@
+AutoEncoders
+-> In this part you will learn
+i. The Intuition of AutoEncoders
+ii. How to build an AutoEncoders from scratch with PyTorch
+iii. How to manipulate classes and objects to improve and tune your AutoEncoder
+
+-> In the previous part we created a Recommender System that predicted binary
+ratings "Like" or "Not Like". In this part we will take it to the next level and
+create a Recommender System that predicts ratings from 1 to 5.
+
+-> We will implement a Stacked AutoEncoders model with PyTorch, a highly advanced Deep Learning
+platform more powerful than keras.
+
+
+Autoencoders in Deep Learning
+An Autoencoder is a type of Artificial Neural Network that learns how to compress data and then
+reconstruct the original data from that compressed representation.
+
+In simple words:
+
+An Autoencoder learns to reduce data into a smaller representation and then rebuild the original
+data as accurately as possible.
+
+Let's understand with an example.
+1. Real-life example
+Imagine you have a photograph with 1,000 features (or pixel values).
+
+You want to compress this image into just 100 important values and then reconstruct the original
+image using those 100 values.
+
+An Autoencoder does exactly this.
+
+It has three important parts:
+1. Encoder: Compresses the input data.
+2. Bottleneck (Latent Space): Stores the compressed representation.
+3. Decoder: Reconstructs the original data.
+
+2. How does an Autoencoder work?
+Let's assume our input is an image represented by 1,000 numerical values.
+
+Illustrative architecture: 1,000 → 500 → 250 → 100 → 250 → 500 → 1,000.
+
+
+Let's understand each part.
+A. Encoder
+The encoder takes the original input and reduces its dimensions.
+
+For example:
+- Input: 1,000 values.
+- First hidden layer: 500 values.
+- Second hidden layer: 250 values.
+- Bottleneck: 100 values.
+But how does it decide what to keep?
+
+It learns patterns and relationships in the training data and creates a compact representation
+that retains useful information for reconstruction.
+
+B. Bottleneck (Latent Space)
+This is the most important part.
+
+Here, the original 1,000 values have been compressed into 100 values.
+
+These 100 values represent important information learned from the original input.
+
+Think of it like summarizing a 10-page document into one page while retaining its important
+meaning.
+C. Decoder
+The decoder takes those 100 compressed values and tries to reconstruct the original input.
+
+For example:
+- Input: 100 values.
+- Hidden layer: 250 values.
+- Hidden layer: 500 values.
+- Output: 1,000 values.
+The goal is to make the reconstructed output as similar as possible to the original input.
+3. How does an Autoencoder learn?
+This is where the learning process happens.
+
+Suppose:
+- Original image = X
+- Reconstructed image = X̂ (X-hat)
+The Autoencoder compares the original image with the reconstructed image.
+
+It calculates the difference using a Loss Function.
+
+For example, Mean Squared Error (MSE):
+\[
+Loss = \frac{1}{n}\sum_{i=1}^{n}(X_i-\hat X_i)^2
+\]
+
+The training process:
+1. Original data enters the encoder.
+2. Encoder compresses the data.
+3. Decoder reconstructs the data.
+4. Loss function measures reconstruction error.
+5. Backpropagation updates the network weights.
+6. The process repeats until reconstruction error becomes small.
+Important: The Autoencoder tries to minimize reconstruction loss, not maximize it.
+4. Why do we use Autoencoders?
+Autoencoders have several practical applications.
+
+1. Image Denoising
+Removes unwanted noise from images and reconstructs cleaner images.
+
+
+2. Data Compression
+Learns compact representations of large datasets.
+
+
+3. Anomaly Detection
+Learns normal data patterns. Unusual inputs may produce high reconstruction errors, helping
+identify anomalies.
+
+
+4. Dimensionality Reduction
+Converts high-dimensional data into smaller representations while preserving useful patterns.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+First, remember that a traditional Autoencoder has three main parts:
+1. Encoder – Compresses input data.
+2. Bottleneck – Stores the learned representation.
+3. Decoder – Reconstructs the original data.
+The different types of Autoencoders modify this basic architecture or introduce additional
+learning techniques.
+1. Overcomplete Hidden Layers in Autoencoders
+In a traditional Autoencoder, we generally use a bottleneck layer with fewer neurons than the
+input layer.
+
+For example:
+Undercomplete Autoencoder
+Input
+100
+
+Bottleneck
+20
+
+Output
+100
+
+
+100 input features are compressed into 20 features.
+But what happens if we create a hidden layer with more neurons than the input layer?
+
+For example:
+Overcomplete Autoencoder
+Input
+100
+
+Hidden
+200
+
+Output
+100
+
+
+100 input features are represented using 200 hidden neurons.
+This is called an Overcomplete Autoencoder.
+Why do we use it?
+You might wonder:
+
+"If the input has 100 features, why do we need 200 hidden neurons?"
+
+Because having more neurons can allow the network to learn richer and more detailed patterns.
+
+However, there is a problem.
+
+The network might simply copy the input directly to the output without learning meaningful features. This is called an identity mapping.
+
+To prevent this, we introduce techniques such as:
+- Sparsity constraints.
+- Regularization.
+- Denoising.
+These encourage the Autoencoder to learn useful patterns rather than simply copying the input.
+2. Sparse Autoencoders
+A Sparse Autoencoder encourages only a small number of neurons to be active at a particular time.
+
+Let's understand with an example.
+
+Imagine you have 100 neurons in a hidden layer.
+
+Normally, many neurons might become active when processing an input.
+
+But in a Sparse Autoencoder, we encourage only a few neurons to activate.
+Normal hidden layer
+Illustration: Many neurons are active.Sparse hidden layer
+Illustration: Only a few neurons are active.Green = Active neuron; grey = Inactive or weakly
+active neuron.
+
+How does it work?
+Suppose an image contains a face.
+
+Different neurons might learn different features:
+- Neuron 1: Detects eyes.
+- Neuron 2: Detects nose.
+- Neuron 3: Detects mouth.
+- Neuron 4: Detects hair.
+When processing a particular image, only some of these neurons may activate strongly.
+
+The network uses a sparsity constraint to encourage fewer active neurons.
+
+Technically, it adds a sparsity penalty to the reconstruction loss.
+\[
+Loss_{total}=Loss_{reconstruction}+\lambda Loss_{sparsity}
+\]
+
+Here, the additional penalty encourages sparse activations.
+
+Main idea: Sparse Autoencoders learn useful features by encouraging only a small number of hidden
+neurons to activate.
+3. Denoising Autoencoders
+This is one of the easiest types to understand.
+
+A Denoising Autoencoder learns to reconstruct clean data from corrupted or noisy data.
+
+Imagine you have a photograph, but it contains unwanted noise.
+techscience.com
+
+
+A normal Autoencoder receives clean input and tries to reconstruct clean output.
+
+But a Denoising Autoencoder works differently.
+How does it work?
+Suppose you have an original image.
+
+Step 1: Take the original image.
+
+Step 2: Add some random noise to the image.
+
+For example, add random black and white pixels.
+
+Step 3: Give the noisy image to the Encoder.
+
+Step 4: The Decoder tries to reconstruct the original clean image.
+Denoising Autoencoder workflow
+Original clean image
+Target data (X)
+Add random noise
+Creates corrupted input (X̃)
+Encoder → Decoder
+Learn to recover useful information
+Reconstructed clean image
+Prediction (X̂), compared with original X
+
+Notice something important:
+
+The input is noisy, but the target output is the original clean image.
+
+The model learns by comparing its reconstructed output with the original clean image.
+Where is it used?
+- Removing noise from photographs.
+- Cleaning audio signals.
+- Improving image quality.
+- Recovering corrupted data.
+Main idea: Denoising Autoencoders learn to remove noise and recover the original information.
+4. Contractive Autoencoders
+This one sounds complicated, but the concept is quite simple.
+
+A Contractive Autoencoder tries to make its learned representation less sensitive to small
+changes in the input.
+
+Let's understand with an example.
+
+Imagine you have an image of a cat.
+
+Now make a very small change to the image:
+- Change a few pixel values.
+- Slightly change the brightness.
+- Add a tiny amount of noise.
+The Autoencoder should ideally learn almost the same important representation for both images.
+discussions.apple.com
+
+
+How does it work?
+A normal Autoencoder learns to reconstruct input data.
+
+A Contractive Autoencoder adds an extra penalty that discourages the encoder's output from
+changing too much when the input changes slightly.
+
+It uses something called a Jacobian matrix.
+
+Don't worry about the mathematical complexity.
+
+Think of it this way:
+- Normal Autoencoder: Learn to reconstruct the input.
+- Contractive Autoencoder: Learn to reconstruct the input AND make the learned representation
+stable against small input changes.
+Its loss function is conceptually:
+\[
+Loss = Loss_{reconstruction}+\lambda Loss_{contractive}
+\]
+
+The contractive penalty measures how sensitive the encoder's representation is to input changes.
+Where is it useful?
+- Learning robust features.
+- Handling small variations in input data.
+- Learning representations that ignore insignificant changes.
+Main idea: Contractive Autoencoders learn features that don't change dramatically when the input
+changes slightly.
+5. Stacked Autoencoders
+Now let's understand Stacked Autoencoders.
+
+A Stacked Autoencoder uses multiple Autoencoder layers, one after another, to learn increasingly
+complex features.
+
+Imagine you want a neural network to understand images of human faces.
+
+The first encoder might learn simple patterns.
+
+The next encoder learns more complex patterns from the previous representation.
+Stacked Autoencoder
+Input image
+
+Autoencoder 1
+Learn simple features such as edges and lines
+Autoencoder 2
+Learn more complex features such as eyes and nose
+Autoencoder 3
+Learn higher-level patterns such as facial structure
+Learned representation
+
+
+How does it work?
+Suppose we have three Autoencoders.
+1. The first Autoencoder learns features from the original input.
+2. The second Autoencoder takes the representation learned by the first and learns additional
+features.
+3. The third Autoencoder learns even more complex representations.
+Each stage builds on the features learned by the previous stage.
+
+Main idea: Stacked Autoencoders combine multiple Autoencoders to learn increasingly useful
+representations.
+6. Deep Autoencoders
+A Deep Autoencoder is an Autoencoder with multiple hidden layers in its encoder and decoder.
+
+Let's compare a shallow and deep architecture.
+Shallow Autoencoder
+Input
+
+100
+
+Hidden
+
+20
+
+Output
+
+100
+
+
+Deep Autoencoder
+Input
+100
+
+Hidden layer 1
+80
+
+Hidden layer 2
+50
+
+Bottleneck
+20
+
+Decoder hidden 1
+50
+
+Decoder hidden 2
+80
+
+Output
+100
+
+
+
+Why do we need multiple hidden layers?
+Because multiple layers can learn different levels of abstraction.
+
+For example, when processing an image:
+- Early layers learn edges and lines.
+- Middle layers learn shapes and object parts.
+- Deeper layers learn more complex patterns.
+The decoder then uses the learned representation to reconstruct the input.
+
+Main idea: Deep Autoencoders use multiple hidden layers to learn complex representations of data.
