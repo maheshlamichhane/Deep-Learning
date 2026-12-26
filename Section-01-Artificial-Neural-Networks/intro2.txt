@@ -215,6 +215,9 @@ Example	Predict house prices	Group customers
 Imagine you have 100 pictures of cats and dogs.
 Supervised Learning
 
+
+
+
 birchbarkfoundation.org
 
 
